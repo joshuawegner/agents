@@ -1,0 +1,24 @@
+# Only for repos WITHOUT an existing .clang-format. Rename to .clang-format at the repo root.
+# It is applied ONLY to changed lines via `git clang-format` - never to whole legacy files.
+BasedOnStyle: Microsoft
+Standard: Latest
+ColumnLimit: 120
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+PointerAlignment: Left
+ReferenceAlignment: Left
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: All
+BreakBeforeBraces: Allman
+NamespaceIndentation: None
+FixNamespaceComments: true
+# Never reorder includes: the precompiled header (stdafx.h / pch.h) must stay first,
+# and legacy MFC headers are order-dependent.
+SortIncludes: Never
+IncludeBlocks: Preserve
+# Keep MFC message map macros readable
+MacroBlockBegin: "^BEGIN_MESSAGE_MAP|^BEGIN_DISPATCH_MAP|^BEGIN_EVENTSINK_MAP|^BEGIN_INTERFACE_MAP"
+MacroBlockEnd: "^END_MESSAGE_MAP|^END_DISPATCH_MAP|^END_EVENTSINK_MAP|^END_INTERFACE_MAP"

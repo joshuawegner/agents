@@ -1,0 +1,16 @@
+# Copy to the repository root when enabling LSP (phase 2).
+# compile_commands.json produced from the MSBuild projects contains cl.exe command lines;
+# clangd runs them in clang-cl mode. The target must be forced to 32-bit x86.
+CompileFlags:
+  CompilationDatabase: .            # directory that contains compile_commands.json
+  Add:
+    - --target=i686-pc-windows-msvc
+  Remove:
+    - /MP*                          # multi-process flag is irrelevant for clangd
+    - /Yu*                          # PCH use: clangd builds its own preamble
+    - /Fp*
+Diagnostics:
+  UnusedIncludes: None              # PCH-based code would flood this
+  MissingIncludes: None
+Index:
+  Background: Build

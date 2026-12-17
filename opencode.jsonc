@@ -1,0 +1,56 @@
+{
+  // Project config for the C++ agent team. Copy to the repository root (next to AGENTS.md).
+  // Schema: opencode v2 (permissions = ordered rule list, last match wins).
+  "$schema": "https://opencode.ai/config.json",
+
+  // You talk to the orchestrator by default. The built-in `build` and `plan` agents
+  // stay available (Tab to switch) for ad-hoc work outside the pipeline.
+  "default_agent": "orchestrator",
+
+  // AGENTS.md is loaded automatically. The codebase map is produced by /map-codebase.
+  "instructions": ["docs/agents/codebase-map.md"],
+
+  // Disabled on purpose: the built-in clang-format formatter rewrites WHOLE files,
+  // which creates huge diffs in legacy code. Developers run `git clang-format`
+  // (changed lines only) instead. See .opencode/skills/msvc-build/SKILL.md.
+  "formatter": false,
+
+  // Off until a compile_commands.json exists for the MSBuild projects (phase 2, see README).
+  // Without one, clangd cannot find afxwin.h / Qt headers and feeds bogus errors to the agents.
+  // To enable:  "lsp": {}   and copy templates/.clangd to the repo root.
+  "lsp": false,
+
+  // Base rules for every agent. Agent-specific rules (in .opencode/agents/*.md) are
+  // appended AFTER these and win on conflict, so destructive commands are repeated
+  // as a deny tail in every agent that has shell access, and as hard policies below.
+  "permissions": [
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.pfx", "effect": "deny" },
+    { "action": "read", "resource": "*.snk", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout -- *", "effect": "deny" },
+    { "action": "shell", "resource": "git restore *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -r *", "effect": "deny" },
+    { "action": "shell", "resource": "Remove-Item * -Recurse*", "effect": "deny" },
+    { "action": "shell", "resource": "del /s *", "effect": "deny" },
+    { "action": "shell", "resource": "rd /s *", "effect": "deny" },
+    { "action": "shell", "resource": "rmdir /s *", "effect": "deny" },
+    { "action": "shell", "resource": "format *", "effect": "deny" }
+  ],
+
+  // Hard denies that no agent rule or "always allow" approval can override.
+  "policies": [
+    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git reset --hard *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git clean *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rm -rf *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:Remove-Item * -Recurse*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rd /s *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:del /s *", "effect": "deny" }
+  ]
+}

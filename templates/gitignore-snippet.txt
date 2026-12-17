@@ -1,0 +1,5 @@
+# opencode agent team: working artifacts (briefs, research, plans, logs) - never commit
+.agents-work/
+# clangd index / compile database (if generated locally)
+.cache/clangd/
+compile_commands.json
